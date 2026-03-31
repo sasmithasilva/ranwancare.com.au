@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Ranwan Care | Premium NDIS Disability Support Australia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a2342; /* Deep Trust Navy */
+            --accent: #c9a227;  /* Premium Gold */
+            --accent-hover: #b08d1e;
+            --text-main: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--white);
+            scroll-behavior: smooth;
+        }
+
+        /* --- Navigation --- */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-text h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: -4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(10, 35, 66, 0.8), rgba(10, 35, 66, 0.8)), 
+                        url('https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80') center/cover;
+            color: var(--white);
+            padding: 2rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .badge {
+            background: var(--accent);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span { color: var(--accent); }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            border-radius: 4px;
+            font-weight: 700;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .btn-gold {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .btn-gold:hover {
+            background: var(--accent-hover);
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        /* --- Global Section Styles --- */
+        .section {
+            padding: 100px 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header .divider {
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 0 auto;
+        }
+
+        /* --- Service Cards --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 3.5rem 2rem;
+            border: 1px solid #eee;
+            border-bottom: 5px solid var(--primary);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-bottom-color: var(--accent);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* --- Why Choose Us --- */
+        .why-choose-us {
+            background: var(--primary);
+            color: var(--white);
+            padding: 100px 2rem;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .why-item {
+            text-align: center;
+        }
+
+        .why-item i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .why-item h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .why-item p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* --- Testimonials --- */
+        .testimonials {
+            padding: 100px 2rem;
+            background: var(--white);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--bg-light);
+            padding: 2.5rem;
+            border-radius: 8px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .testimonial-card i.quote-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            color: var(--accent);
+            opacity: 0.2;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+        }
+
+        .testimonial-author h5 {
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .testimonial-author span {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- About Section --- */
+        .about-split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 20px 20px 0 var(--bg-light);
+        }
+
+        /* --- Contact Form --- */
+        .contact-container {
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            overflow: hidden;
+        }
+
+        .contact-info { padding: 4rem; }
+        .contact-form { background: var(--white); padding: 4rem; }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            width: 100%;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover { background: var(--accent); color: var(--primary); }
+
+        /* --- Footer --- */
+        footer {
+            background: #051426;
+            color: var(--white);
+            padding: 80px 2rem 30px;
+        }
+
+        .footer-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 4rem;
+        }
+
+        .footer-col h4 {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .footer-col p, .footer-col a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            display: block;
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 40px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #1e293b;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 { font-size: 2.8rem; }
+            .about-split, .contact-container, .footer-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <img src="logo.png" alt="Ranwan Care Logo" class="logo-img">
+                
+                <div class="logo-text">
+                    <h1>Ranwan Care</h1>
+                    <p>Excellence in Disability Support</p>
+                </div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#contact" class="btn btn-gold" style="padding: 10px 20px; font-size: 0.8rem;">Enquire Now</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="badge">Registered NDIS Provider</span>
+            <h1>Compassionate Care <span>Empowering</span> Independence</h1>
+            <p>Providing premium disability support services tailored to your unique lifestyle and goals across Australia.</p>
+            <div class="btn-group">
+                <a href="#services" class="btn btn-gold">Our Services</a>
+                <a href="#contact" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section">
+        <div class="about-split">
+            <div class="about-img">
+                <img src="cover.jpeg" alt="Caregiver Support">
+            </div>
+            <div class="about-text">
+                <div class="section-header" style="text-align: left;">
+                    <h2>About Ranwan Care</h2>
+                    <div class="divider" style="margin: 0;"></div>
+                </div>
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem; color: var(--text-light);">We are more than just a care provider; we are your partners in navigating life with dignity and joy. Our mission is to create an inclusive community where every individual thrives.</p>
+                <div style="display: flex; gap: 20px;">
+                    <div>
+                        <h4 style="color:var(--accent)"><i class="fas fa-check-circle"></i> Professional</h4>
+                        <p style="font-size: 0.9rem;">Highly trained and vetted staff.</p>
+                    </div>
+                    <div>
+                        <h4 style="color:var(--accent)"><i class="fas fa-check-circle"></i> Individual</h4>
+                        <p style="font-size: 0.9rem;">Tailored care plans for you.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section" style="background: var(--bg-light); max-width: 100%;">
+        <div style="max-width: 1300px; margin: 0 auto;">
+            <div class="section-header">
+                <h2>Our Premium Services</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <i class="fas fa-hands-holding-child service-icon"></i>
+                    <h3>Personal Care</h3>
+                    <p>Assistance with daily living, hygiene, and wellness monitoring with absolute respect.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-house-chimney service-icon"></i>
+                    <h3>Domestic Support</h3>
+                    <p>Helping you maintain a clean, safe, and comfortable home environment.</p>
+                </div>
+                <div class="service-card">
+                    <i class="fas fa-car-side service-icon"></i>
+                    <h3>Community Access</h3>
+                    <p>Transport and support to engage in social events, hobbies, and community work.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-choose-us">
+        <div class="section-header">
+            <h2 style="color: var(--white);">Why Choose Ranwan Care</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="why-grid">
+            <div class="why-item">
+                <i class="fas fa-user-shield"></i>
+                <h4>Safety First</h4>
+                <p>Rigorous screening and ongoing training for all staff members to ensure your absolute safety.</p>
+            </div>
+            <div class="why-item">
+                <i class="fas fa-heart"></i>
+                <h4>Empathy-Led</h4>
+                <p>We don't just provide "hours"; we build meaningful relationships based on respect and heart.</p>
+            </div>
+            <div class="why-item">
+                <i class="fas fa-clock"></i>
+                <h4>24/7 Reliability</h4>
+                <p>Our support lines and care teams are available whenever you need us, day or night.</p>
+            </div>
+            <div class="why-item">
+                <i class="fas fa-chart-line"></i>
+                <h4>Goal Oriented</h4>
+                <p>Every care plan is built around your specific NDIS goals to help you achieve independence.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="testimonials">
+        <div class="section-header">
+            <h2>What Our Community Says</h2>
+            <div class="divider"></div>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p class="testimonial-text">"Ranwan Care has completely changed our family's life. Their support workers are punctual, professional, and truly care about my daughter's progress."</p>
+                <div class="testimonial-author">
+                    <h5>Sarah Jenkins</h5>
+                    <span>Family Member</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p class="testimonial-text">"Finding a provider that actually listens is rare. Ranwan Care helped me navigate my NDIS plan and find activities I actually enjoy doing."</p>
+                <div class="testimonial-author">
+                    <h5>Michael Thompson</h5>
+                    <span>Participant</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-right quote-icon"></i>
+                <p class="testimonial-text">"The domestic support is fantastic, but it's the companionship that stands out. I look forward to my support worker visiting every week."</p>
+                <div class="testimonial-author">
+                    <h5>Elena Rodriguez</h5>
+                    <span>Participant</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Get in Touch</h2>
+                <p style="margin: 1.5rem 0 3rem; color: #94a3b8;">Speak with our care coordinators today to see how we can support your journey.</p>
+                
+                <div style="margin-bottom: 2rem; display: flex; gap: 15px; align-items: center;">
+                    <i class="fas fa-phone" style="color: var(--accent); font-size: 1.5rem;"></i>
+                    <span>1800 RANWAN (1800 726 926)</span>
+                </div>
+                <div style="margin-bottom: 2rem; display: flex; gap: 15px; align-items: center;">
+                    <i class="fas fa-envelope" style="color: var(--accent); font-size: 1.5rem;"></i>
+                    <span>info@ranwancare.com.au</span>
+                </div>
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <i class="fas fa-location-dot" style="color: var(--accent); font-size: 1.5rem;"></i>
+                    <span>Serving Communities Australia Wide</span>
+                </div>
+            </div>
+            <div class="contact-form">
+                <form id="premiumForm">
+                    <div class="form-group"><input type="text" placeholder="Full Name" required></div>
+                    <div class="form-group"><input type="email" placeholder="Email Address" required></div>
+                    <div class="form-group"><input type="tel" placeholder="Contact Number"></div>
+                    <div class="form-group"><textarea rows="5" placeholder="Tell us how we can help..."></textarea></div>
+                    <button type="submit" class="submit-btn">Send Enquiry</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h2 style="color: var(--white); margin-bottom: 1rem;">Ranwan Care</h2>
+                <p>We provide industry-leading disability support services with a focus on human dignity and personalized excellence.</p>
+                <div style="margin-top: 1rem; display: flex; gap: 15px;">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="#">NDIS Support</a>
+                <a href="#">Daily Living</a>
+                <a href="#">Community Participation</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">NDIS Compliance</a>
+                <p style="margin-top: 1rem; font-weight: bold; color: var(--accent);">ABN: 12 345 678 910</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Ranwan Care Australia. All Rights Reserved. 
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('premiumForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert("Thank you for your enquiry. A Care Coordinator will contact you within 24 hours.");
+            this.reset();
+        });
+    </script>
+</body>
+</html>
